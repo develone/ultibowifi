@@ -27,7 +27,6 @@ uses
   { needed to use ultibo-tftp  }
   uTFTP,
   uLiftBitmap,
-  uBufferToC,
   ShellFilesystem,
   ShellUpdate,
   RemoteShell,
