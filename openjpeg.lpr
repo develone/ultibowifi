@@ -55,6 +55,7 @@ var
   key : string;
   Country : string;
   TopWindow : THandle;
+  CPUWindow : THandle;
   IPAddress : string;
   i : integer;
   HTTPListener : THTTPListener;
@@ -97,7 +98,7 @@ begin
     ScanResultList.Add(ssidstr);
 end;
 
-procedure RdParameters();
+procedure Jpeg20001();
 begin
      DECOMP:=6;
      ENCODE:=1;
@@ -297,7 +298,7 @@ begin
   end;
 
   ConsoleWindowWriteln(TopWindow, 'IP Address=' + IPAddress);
-  RdParameters();
+  Jpeg20001();
 end;
 
 procedure CPUUtilisation(window : TWindowHandle; core : integer);
@@ -311,7 +312,7 @@ end;
 var
   BSSID : THardwareAddress;
   LedStatus : boolean;
-  CPUWindow : TWindowHandle;
+  //CPUWindow : TWindowHandle;
   WIFIDeviceP : PWIFIDevice;
   HeapStatus : TFPCHeapStatus;
   UseSupplicant : boolean;
@@ -336,7 +337,9 @@ begin
   else
   begin
     TopWindow := ConsoleWindowCreate(ConsoleDeviceGetDefault, CONSOLE_POSITION_TOPLEFT, TRUE);
-    CPUWindow := ConsoleWindowCreate(ConsoleDeviceGetDefault, CONSOLE_POSITION_BOTTOMLEFT, FALSE);
+    //CPUWindow := ConsoleWindowCreate(ConsoleDeviceGetDefault, CONSOLE_POSITION_BOTTOMLEFT, FALSE);
+    {Create a graphics window to display our bitmap, let's use the new CONSOLE_POSITION_FULLSCREEN option}
+    CPUWindow:=GraphicsWindowCreate(ConsoleDeviceGetDefault,CONSOLE_POSITION_BOTTOM);
 
     if (SysUtils.GetEnvironmentVariable('FILESYS_LOGGING_FILE') <> '') then
     begin
