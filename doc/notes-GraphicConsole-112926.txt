@@ -1,0 +1,7 @@
+Added to line 50 of openjpeg.lpr  CPUWindow : THandle;
+
+Chg'ed line 101 procedure RdParameters(); to procedure Jpeg20001();
+
+Chg'ed line 301 RdParameters(); to Jpeg20001();
+
+Chg'ed line 314 CPUWindow : TWindowHandle; to //CPUWindow : TWindowHandle;

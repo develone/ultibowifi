@@ -1,0 +1,116 @@
+devel@pi4-50:~/ultibowifi $ git diff openjpeg.lpr
+diff --git a/openjpeg.lpr b/openjpeg.lpr
+index dca2c87..4afa922 100644
+--- a/openjpeg.lpr
++++ b/openjpeg.lpr
+@@ -152,7 +152,19 @@ try
+  //            58      6.0368784486
+  //            60      5.5454244973
+  TCP_DISTORATIO:=60;
++ //DIS_CR_FLG 0 COMPRESSION_RATIO
++ //DIS_CR_FLG 1 TCP_DISTORATIO
++ DIS_CR_FLG := 0;
++ if (ENCODE = 1) then
+ 
++ DrawBitmap(CPUWindow,'C:\MyBitmap.bmp',0,0,DECOMP,ENCODE,TCP_DISTORATIO,FILTER, COMPRESSION_RATIO,DIS_CR_FLG);
++
++ if(ENCODE = 0) then
++ begin
++
++ decom_test(da_x0,da_y0,da_x1,da_y1,ff);
++ DrawBitmap(CPUWindow,'C:\test_wr.bmp',0,0,DECOMP,ENCODE,TCP_DISTORATIO,FILTER, COMPRESSION_RATIO,DIS_CR_FLG);
++ end;
+    FileStream.Free;
+ 
+   finally
+
+
+devel@pi4-50:~/ultibowifi $ git diff src/compile_ultibo.sh
+diff --git a/src/compile_ultibo.sh b/src/compile_ultibo.sh
+index 302cfbc..292e36e 100755
+--- a/src/compile_ultibo.sh
++++ b/src/compile_ultibo.sh
+@@ -2,32 +2,33 @@
+ rm -f *.o
+ rm -f libopenjp2.a
+ 
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c bio.c -o bio.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c cio.c -o cio.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c dwt.c -o dwt.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c event.c -o event.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c function_list.c -o function_list.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c image.c -o image.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c invert.c -o invert.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c j2k.c -o j2k.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c jp2.c -o jp2.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c mct.c -o mct.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c mqc.c -o mqc.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c opj_clock.c -o opj_clock.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c opj_malloc.c -o opj_malloc.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c pi.c -o pi.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c t1.c -o t1.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c rd-wr-ops.c -o rd-wr-ops.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c bio.c -o bio.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c cio.c -o cio.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c dwt.c -o dwt.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c event.c -o event.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c function_list.c -o function_list.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c image.c -o image.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c invert.c -o invert.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c j2k.c -o j2k.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c jp2.c -o jp2.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c mct.c -o mct.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c mqc.c -o mqc.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c opj_clock.c -o opj_clock.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c opj_malloc.c -o opj_malloc.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c pi.c -o pi.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c t1.c -o t1.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c rd-wr-ops.c -o rd-wr-ops.o
+  
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c t2.c -o t2.o 
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c tcd.c -o tcd.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c tgt.c -o tgt.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c thread.c -o thread.o
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c openjpeg.c -o openjpeg.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c t2.c -o t2.o 
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c tcd.c -o tcd.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c tgt.c -o tgt.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c thread.c -o thread.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c openjpeg.c -o openjpeg.o
+ 
+-arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c sparse_array.c -o sparse_array.o
++arm-none-eabi-gcc  -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c sparse_array.c -o sparse_array.o
+ arm-none-eabi-ar rcs libopenjp2.a *.o
+ arm-none-eabi-ar t libopenjp2.a > libopenjp2_obj.txt
++arm-none-eabi-objdump -d  libopenjp2.a > libopenjp2.a.dis
+ echo "The word count here should be 22"
+ echo "the word count in /home/pi/jpeg-2000-test/bare-metal/openjp"
+ echo "when ./libbuild.sh is executed should be 22"
+
+devel@pi4-50:~/ultibowifi $ git diff libbuild.sh
+diff --git a/libbuild.sh b/libbuild.sh
+index 18ebdf8..693503e 100755
+--- a/libbuild.sh
++++ b/libbuild.sh
+@@ -6,7 +6,7 @@ rm -f libopenjp2.a
+ #cp  libopenjp2_816f53.a libopenjp2.a 
+ cp  ../src/libopenjp2.a libopenjp2.a 
+ 
+-arm-none-eabi-gcc -L. -llibopenjp2 -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c dwtlift.c
++arm-none-eabi-gcc -L. -llibopenjp2 -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c dwtlift.c
+ 
+ arm-none-eabi-ar rcs libopenjp2.a dwtlift.o
+
+devel@pi4-50:~/ultibowifi $ git diff libbuild.sh
+diff --git a/libbuild.sh b/libbuild.sh
+index 18ebdf8..693503e 100755
+--- a/libbuild.sh
++++ b/libbuild.sh
+@@ -6,7 +6,7 @@ rm -f libopenjp2.a
+ #cp  libopenjp2_816f53.a libopenjp2.a 
+ cp  ../src/libopenjp2.a libopenjp2.a 
+ 
+-arm-none-eabi-gcc -L. -llibopenjp2 -O3 -mabi=aapcs -marm -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -c dwtlift.c
++arm-none-eabi-gcc -L. -llibopenjp2 -O3 -mabi=aapcs -marm -march=armv6 -mfpu=vfp -mfloat-abi=hard -c dwtlift.c
+ 
+ arm-none-eabi-ar rcs libopenjp2.a dwtlift.o

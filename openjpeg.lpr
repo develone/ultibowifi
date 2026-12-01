@@ -152,7 +152,19 @@ try
  //		58	6.0368784486
  //		60	5.5454244973
  TCP_DISTORATIO:=60;
+ //DIS_CR_FLG 0 COMPRESSION_RATIO
+ //DIS_CR_FLG 1 TCP_DISTORATIO
+ DIS_CR_FLG := 0;
+ if (ENCODE = 1) then
 
+ DrawBitmap(CPUWindow,'C:\MyBitmap.bmp',0,0,DECOMP,ENCODE,TCP_DISTORATIO,FILTER, COMPRESSION_RATIO,DIS_CR_FLG);
+
+ if(ENCODE = 0) then
+ begin
+
+ decom_test(da_x0,da_y0,da_x1,da_y1,ff);
+ DrawBitmap(CPUWindow,'C:\test_wr.bmp',0,0,DECOMP,ENCODE,TCP_DISTORATIO,FILTER, COMPRESSION_RATIO,DIS_CR_FLG);
+ end;
    FileStream.Free;
 
   finally
