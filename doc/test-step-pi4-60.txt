@@ -1,0 +1,33 @@
+4e49ecf
+ 
+devel@pi4-60:~ $ tar cvfz ultibowifi120126.tgz ultibowifi/
+
+-rw-r--r--  1 devel devel  96254821 Dec  1 10:50  ultibowifi120126.tgz
+
+devel@pi4-60:~ $ cd ultibowifi/
+
+devel@pi4-60:~/ultibowifi $ git pull
+
+devel@pi4-60:~/ultibowifi/src $ cd src/
+
+devel@pi4-60:~/ultibowifi/src $ ./compile_ultibo.sh
+
+t1.c:1366:5: note: in expansion of macro 'opj_t1_dec_clnpass_internal'
+ 1366 |     opj_t1_dec_clnpass_internal(t1, bpno, OPJ_TRUE, t1->w, t1->h,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: fatal error: rd-wr-ops.c: No such file or directory
+
+libopenjp2.a & libopenjp2.a.dis were created
+
+devel@pi4-60:~/ultibowifi $ ./libbuild.sh
+
+devel@pi4-60:~/ultibowifi $ ./libbuild.sh 
+cp: cannot stat '../src/libopenjp2.a': No such file or directory
+dwtlift.c: In function 'decompress':
+dwtlift.c:658:17: warning: implicit declaration of function 'octave_write_byte' [-Wimplicit-function-declaration]
+  658 |                 octave_write_byte(r_decompress_fn,r_decompress,da_x1*da_y1);
+      |                 ^~~~~~~~~~~~~~~~~
+when ./libbuild.sh is executed should be 22
+ 1  1 10 libdwtlift_obj.txt
+ 
+see doc/pi4-60-errors.txt

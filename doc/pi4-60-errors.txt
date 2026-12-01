@@ -1,0 +1,62 @@
+Compile Project, Mode: ZERO, OS: ultibo, CPU: arm, Target: /home/devel/ultibowifi/openjpeg: Exit code 1, Errors: 50, Warnings: 1, Hints: 10
+openjpeg.lpr(193,30) Hint: Local variable "Count" does not seem to be initialized
+openjpeg.lpr(218,48) Hint: Local variable "HardwareAddress" does not seem to be initialized
+openjpeg.lpr(271,19) Hint: Mixing signed expressions and longwords gives a 64bit result
+openjpeg.lpr(277,47) Hint: Local variable "HardwareAddress" does not seem to be initialized
+openjpeg.lpr(566,85) Hint: Conversion between ordinals and pointers is not portable
+openjpeg.lpr(68,3) Note: Local variable "GlobalCounter" not used
+openjpeg.lpr(77,3) Note: Local variable "X" not used
+openjpeg.lpr(78,3) Note: Local variable "Y" not used
+openjpeg.lpr(79,3) Note: Local variable "Width" not used
+openjpeg.lpr(80,3) Note: Local variable "Height" not used
+Error: /usr/bin/arm-none-eabi-ld: libdwtlift.a(dwtlift.o): in function `decompress':
+Error: dwtlift.c:(.text+0xe54): undefined reference to `opj_stream_create_default_file_stream'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0xe78): undefined reference to `opj_set_default_decoder_parameters'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x10d8): undefined reference to `opj_create_decompress'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1188): undefined reference to `opj_create_decompress'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x119c): undefined reference to `opj_set_info_handler'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x11a8): undefined reference to `opj_setup_decoder'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x11c4): undefined reference to `opj_read_header'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x11e0): undefined reference to `opj_set_decode_area'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x123c): undefined reference to `opj_read_tile_header'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x14e8): undefined reference to `opj_stream_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x14f0): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1554): undefined reference to `opj_stream_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x155c): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1564): undefined reference to `opj_image_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x16d8): undefined reference to `opj_end_decompress'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x16f0): undefined reference to `opj_stream_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x16f8): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1700): undefined reference to `opj_image_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1754): undefined reference to `opj_decode_tile_data'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x182c): undefined reference to `opj_stream_destroy'
+Error: /usr/bin/arm-none-eabi-ld: libdwtlift.a(dwtlift.o): in function `lift_config':
+Error: dwtlift.c:(.text+0x1bac): undefined reference to `opj_set_default_encoder_parameters'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1ca4): undefined reference to `opj_create_compress'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1cbc): undefined reference to `opj_set_info_handler'
+Warning: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1ccc): undefined reference to `opj_set_warning_handler'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1cdc): undefined reference to `opj_set_error_handler'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1cec): undefined reference to `opj_image_tile_create'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1d20): undefined reference to `opj_setup_encoder'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1d34): undefined reference to `opj_stream_create_default_file_stream'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1d4c): undefined reference to `opj_start_compress'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1db4): undefined reference to `opj_write_tile'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1dd8): undefined reference to `opj_stream_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1de0): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1de8): undefined reference to `opj_image_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1e04): undefined reference to `opj_end_compress'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1e14): undefined reference to `opj_stream_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1e1c): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1e24): undefined reference to `opj_image_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1ee8): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1ef0): undefined reference to `opj_image_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1f28): undefined reference to `opj_stream_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1f30): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1f38): undefined reference to `opj_image_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1f70): undefined reference to `opj_stream_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1f78): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1f80): undefined reference to `opj_image_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1fb4): undefined reference to `opj_destroy_codec'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1fbc): undefined reference to `opj_image_destroy'
+Error: /usr/bin/arm-none-eabi-ld: dwtlift.c:(.text+0x1ff4): undefined reference to `opj_destroy_codec'
+openjpeg.lpr(571,0) Error: Error while linking
