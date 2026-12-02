@@ -1,0 +1,32 @@
+devel@pi4-60:~ $ git clone -b dwt https://github.com/develone/ultibowifi.git
+
+devel@pi4-60:~ $ cd ultibowifi/src/
+devel@pi4-60:~/ultibowifi $ git log
+commit 8734f29927cca29f170ebe08c2b4bc03643d0626 (HEAD -> dwt, origin/dwt)
+Author: Edward Vidal Jr <develone@sbcglobal.net>
+Date:   Tue Dec 1 17:27:37 2026 -0700
+
+    this needs to be regenerated before compiling openjpeg.lpr
+devel@pi4-60:~/ultibowifi/src $ ./compile_ultibo.sh
+cc1: fatal error: rd-wr-ops.c: No such file or directory
+compilation terminated.
+The word count here should be 22
+the word count in /home/pi/jpeg-2000-test/bare-metal/openjp
+when ./libbuild.sh is executed should be 22
+ 21  21 170 libopenjp2_obj.txt
+ 
+devel@pi4-60:~/ultibowifi/src $ cd ../
+
+devel@pi4-60:~/ultibowifi $ ./libbuild.sh 
+dwtlift.c: In function 'decompress':
+dwtlift.c:658:17: warning: implicit declaration of function 'octave_write_byte' [-Wimplicit-function-declaration]
+  658 |                 octave_write_byte(r_decompress_fn,r_decompress,da_x1*da_y1);
+      |                 ^~~~~~~~~~~~~~~~~
+when ./libbuild.sh is executed should be 22
+ 22  22 180 libdwtlift_obj.txt
+ 
+devel@pi4-60:~/ultibowifi $ ls -la libdwtlift.a
+-rw-r--r-- 1 devel devel 376726 Dec  1 17:56 libdwtlift.a 
+
+ 
+ 
