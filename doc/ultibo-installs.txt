@@ -1,0 +1,76 @@
+12/7/26	pi4-50 pi4-60 pi5-80
+devel@pi5-80:~ $ ./ultiboinstaller.sh
+Linux installer for Free Pascal and Lazarus (Ultibo edition)
+------------------------------------------------------------
+This installation will download the sources for:
+  Ultibo core
+  Ultibo tools
+  Ultibo examples
+  Free Pascal (Ultibo edition)
+  Lazarus IDE (Ultibo edition)
+
+Then it will build all of the above, this will take several
+minutes to complete depending on the speed of your system.
+
+The installation will not interfere with any existing
+development environments including other installations
+of Free Pascal and Lazarus.
+
+Continue (y/n)?y
+
+
+Do you want to build and install the Lazarus IDE (y/n)?y
+Free Pascal and Lazarus (Ultibo edition) prerequisites
+------------------------------------------------------
+Installing and building Free Pascal requires several tools 
+from the build essentials package including make, gdb, ld,
+as and the unzip utility.
+
+These can be installed on Debian based distributions using:
+
+sudo apt-get install build-essential gdb-minimal unzip
+
+Lazarus IDE requires the GTK2 and X11 dev packages which
+can be installed on Debian based distributions by using:
+
+sudo apt-get install libgtk2.0-dev libcairo2-dev \
+  libpango1.0-dev libgdk-pixbuf2.0-dev libatk1.0-dev \
+  libghc-x11-dev
+
+ (On some distributions libgdk-pixbuf2.0-dev might
+  have been replaced by libgdk-pixbuf-xlib-2.0-dev)
+
+Cross compiling Ultibo applications from Linux requires the
+arm-none-eabi and aarch64-linux-gnu builds of the binutils
+package, these can be installed on Debian based distributions
+using:
+
+sudo apt-get install binutils-arm-none-eabi \
+  binutils-aarch64-linux-gnu
+
+Press return to check for these prerequisites
+
+Enter an installation folder or press return to
+accept the default install location
+
+[/home/devel/ultibo/core]:
+[/home/devel/ultibo/core]: 
+
+The install folder will be:
+/home/devel/ultibo/core
+
+Continue? (y,n): y
+
+
+After install do you want a shortcut created in:
+/home/devel/.local/share/applications (y/n)?y
+
+
+Do you want to build the Hello World examples (y/n)?y 
+
+cd ultibowifi/src/
+./compile_ultibo.sh
+./libbuild.sh 
+start Lazarus IDE (ultibo-Edition)
+-rw-r--r-- 1 devel devel 376726 Dec  7 08:58 libdwtlift.a
+
